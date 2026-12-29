@@ -16,5 +16,9 @@ cuisines:
 Great spot for a nightcap or seasonal themed menu.
 
 ## Info
-- [thecourtesybar.com](https://www.thecourtesybar.com/)
-- The Courtesy is a 21+ bar. The bar is best suited for small parties. Reservations recommended for parties of 4-8. Walk-ins always welcome.
+
+* **Address:** 1288 N Orange Ave, Winter Park, FL 32789
+* **Phone:** None (email: info@thecourtesybar.com)
+* **Website:** [thecourtesybar.com](https://thecourtesybar.com)
+* **Hours:** Mon 6:00 PM–12:00 AM; Tue–Thu 4:00 PM–12:00 AM; Fri–Sat 4:00 PM–1:00 AM; Sun 3:00 PM–10:00 PM
+* **Happy Hour / Specials:** Tue–Fri 4:00 PM–6:00 PM happy hour; 21+ bar best suited for small parties (reservations recommended for 4–8, walk-ins welcome).

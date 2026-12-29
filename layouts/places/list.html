@@ -126,18 +126,17 @@
 <section class="places-directory">
     <header class="places-header">
         <h1>{{ .Title }}</h1>
-        {{ if ne .File.Path "places/_index.md" }}{{ else }}{{ with .Content }}<div class="places-intro">{{ . }}</div>{{
-        end }}{{ end }}
+        {{ with .Content }}<div class="places-intro">{{ . }}</div>{{ end }}
     </header>
 
-    {{ $pages := where site.RegularPages "Section" "places" }}
+    {{ $pages := .Pages.ByTitle }}
     {{ $regions := slice }}
     {{ $types := slice }}
     {{ $cuisines := slice }}
     {{ range $pages }}
-    {{ range .Params.regions }}{{ $regions = $regions | append . }}{{ end }}
-    {{ range .Params.types }}{{ $types = $types | append . }}{{ end }}
-    {{ range .Params.cuisines }}{{ $cuisines = $cuisines | append . }}{{ end }}
+        {{ range .Params.regions }}{{ $regions = $regions | append . }}{{ end }}
+        {{ range .Params.types }}{{ $types = $types | append . }}{{ end }}
+        {{ range .Params.cuisines }}{{ $cuisines = $cuisines | append . }}{{ end }}
     {{ end }}
     {{ $regions = sort (uniq $regions) }}
     {{ $types = sort (uniq $types) }}
@@ -162,25 +161,29 @@
         <button type="button" id="reset-filters" class="places-reset">Reset</button>
         <span id="places-count" class="places-count">{{ len $pages }} places</span>
     </div>
-<div class="places-grid" id="places-grid">
+
+    <div class="places-grid" id="places-grid">
         {{ range $pages }}
         {{ $page := . }}
-        {{ $r := delimit (apply $page.Params.regions "lower" ".") "," }}
-        {{ $t := delimit (apply $page.Params.types "lower" ".") "," }}
-        {{ $c := delimit (apply $page.Params.cuisines "lower" ".") "," }}
-        <article class="place-card" data-title="{{ lower $page.Title }}" data-regions="{{ $r }}" data-types="{{ $t }}"
-            data-cuisines="{{ $c }}">
+        {{ $rList := slice }}{{ range $page.Params.regions }}{{ $rList = $rList | append (lower .) }}{{ end }}
+        {{ $tList := slice }}{{ range $page.Params.types }}{{ $tList = $tList | append (lower .) }}{{ end }}
+        {{ $cList := slice }}{{ range $page.Params.cuisines }}{{ $cList = $cList | append (lower .) }}{{ end }}
+        <article class="place-card"
+            data-title="{{ lower $page.Title }}"
+            data-regions="{{ delimit $rList "," }}"
+            data-types="{{ delimit $tList "," }}"
+            data-cuisines="{{ delimit $cList "," }}">
             <a href="{{ $page.RelPermalink }}">
                 <h2>{{ $page.Title }}</h2>
                 {{ $img := "" }}
                 {{ with $page.Params.image }}
-                {{ $res := $page.Resources.GetMatch . }}
-                {{ if $res }}
-                {{ $img = $res.RelPermalink }}
-                {{ else }}
-                {{ $clean := strings.TrimPrefix "/" . }}
-                {{ $img = printf "%s%s" $page.RelPermalink $clean }}
-                {{ end }}
+                    {{ $res := $page.Resources.GetMatch . }}
+                    {{ if $res }}
+                        {{ $img = $res.RelPermalink }}
+                    {{ else }}
+                        {{ $clean := strings.TrimPrefix "/" . }}
+                        {{ $img = printf "%s%s" $page.RelPermalink $clean }}
+                    {{ end }}
                 {{ end }}
                 {{ if $img }}<img src="{{ $img }}" alt="{{ $page.Title }}" loading="lazy" />{{ end }}
                 {{ with $page.Params.summary }}<p>{{ . }}</p>{{ end }}
@@ -199,36 +202,101 @@
         const countEl = document.getElementById("places-count");
         const cards = Array.from(document.querySelectorAll("#places-grid .place-card"));
 
-        const matches = (attrValue, selected) => {
-            if (!selected) return true;
-            return (attrValue || "").split(",").filter(Boolean).includes(selected);
+        const catalog = {
+            regions: new Map(),
+            types: new Map(),
+            cuisines: new Map()
         };
 
-        const applyFilters = () => {
-            const r = regionEl.value;
-            const t = typeEl.value;
-            const c = cuisineEl.value;
-            let visible = 0;
+        const parseList = (val) => (val || "").split(",").map(s => s.trim()).filter(Boolean);
 
-            cards.forEach(card => {
-                const show =
-                    matches(card.dataset.regions, r) &&
-                    matches(card.dataset.types, t) &&
-                    matches(card.dataset.cuisines, c);
-                card.style.display = show ? "" : "none";
+        // Capture original display labels + lowercase values from the initial options
+        const captureOptions = (selectEl, map) => {
+            Array.from(selectEl.options).forEach(opt => {
+                if (opt.value) map.set(opt.value, opt.textContent.trim());
+            });
+        };
+        captureOptions(regionEl, catalog.regions);
+        captureOptions(typeEl, catalog.types);
+        captureOptions(cuisineEl, catalog.cuisines);
+
+        const cardData = cards.map(card => ({
+            card,
+            regions: parseList(card.dataset.regions),
+            types: parseList(card.dataset.types),
+            cuisines: parseList(card.dataset.cuisines)
+        }));
+
+        const matchesFilters = (item, r, t, c) =>
+            (!r || item.regions.includes(r)) &&
+            (!t || item.types.includes(t)) &&
+            (!c || item.cuisines.includes(c));
+
+        const rebuildSelect = (selectEl, map, availableSet, currentValue, defaultLabel) => {
+            const sorted = Array.from(availableSet).sort((a, b) =>
+                (map.get(a) || a).localeCompare(map.get(b) || b)
+            );
+
+            selectEl.innerHTML = "";
+            const allOpt = document.createElement("option");
+            allOpt.value = "";
+            allOpt.textContent = defaultLabel;
+            selectEl.appendChild(allOpt);
+
+            sorted.forEach(val => {
+                const opt = document.createElement("option");
+                opt.value = val;
+                opt.textContent = map.get(val) || val;
+                selectEl.appendChild(opt);
+            });
+
+            selectEl.value = sorted.includes(currentValue) ? currentValue : "";
+        };
+
+        const syncFilters = () => {
+            let r = regionEl.value;
+            let t = typeEl.value;
+            let c = cuisineEl.value;
+
+            // Compute available options for each facet using the other two active filters
+            const availRegions = new Set();
+            const availTypes = new Set();
+            const availCuisines = new Set();
+
+            cardData.forEach(item => {
+                if (matchesFilters(item, "", t, c)) item.regions.forEach(v => availRegions.add(v));
+                if (matchesFilters(item, r, "", c)) item.types.forEach(v => availTypes.add(v));
+                if (matchesFilters(item, r, t, "")) item.cuisines.forEach(v => availCuisines.add(v));
+            });
+
+            rebuildSelect(regionEl, catalog.regions, availRegions, r, "All Regions");
+            rebuildSelect(typeEl, catalog.types, availTypes, t, "All Types");
+            rebuildSelect(cuisineEl, catalog.cuisines, availCuisines, c, "All Cuisines");
+
+            // Re-read in case an incompatible value was cleared
+            r = regionEl.value;
+            t = typeEl.value;
+            c = cuisineEl.value;
+
+            let visible = 0;
+            cardData.forEach(item => {
+                const show = matchesFilters(item, r, t, c);
+                item.card.style.display = show ? "" : "none";
                 if (show) visible++;
             });
 
             countEl.textContent = `${visible} ${visible === 1 ? "place" : "places"}`;
         };
 
-        [regionEl, typeEl, cuisineEl].forEach(el => el.addEventListener("change", applyFilters));
+        [regionEl, typeEl, cuisineEl].forEach(el => el.addEventListener("change", syncFilters));
         resetBtn.addEventListener("click", () => {
             regionEl.value = "";
             typeEl.value = "";
             cuisineEl.value = "";
-            applyFilters();
+            syncFilters();
         });
+
+        syncFilters();
     })();
 </script>
 {{ end }}
