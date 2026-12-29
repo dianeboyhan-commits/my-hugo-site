@@ -60,8 +60,15 @@
         padding: 12px 22px !important;
     }
 
-    .places-count {
+    .places-status {
         margin-left: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .places-count {
         min-height: 46px;
         display: inline-flex;
         align-items: center;
@@ -121,6 +128,54 @@
         color: var(--muted);
         font-size: 15px;
     }
+
+    .places-pagination-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin: 36px 0 96px;
+    }
+
+    .places-range {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--muted);
+        text-align: center;
+    }
+
+    .places-pagination {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+    }
+
+    .places-page-btn {
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: #ffffff;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .places-page-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    .places-page-info {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--muted);
+        padding: 0 6px;
+    }
 </style>
 
 <section class="places-directory">
@@ -159,7 +214,10 @@
         </select>
 
         <button type="button" id="reset-filters" class="places-reset">Reset</button>
-        <span id="places-count" class="places-count">{{ len $pages }} places</span>
+
+        <div class="places-status">
+            <span id="places-count" class="places-count">{{ len $pages }} places</span>
+        </div>
     </div>
 
     <div class="places-grid" id="places-grid">
@@ -191,15 +249,26 @@
         </article>
         {{ end }}
     </div>
+
+    <div class="places-pagination-wrap">
+        <span id="places-range" class="places-range"></span>
+        <nav id="places-pagination" class="places-pagination" aria-label="Places pagination"></nav>
+    </div>
 </section>
 
 <script>
     (() => {
+        const PAGE_SIZE = 12;
+        let currentPage = 1;
+
+        const gridEl = document.getElementById("places-grid");
         const regionEl = document.getElementById("filter-region");
         const typeEl = document.getElementById("filter-type");
         const cuisineEl = document.getElementById("filter-cuisine");
         const resetBtn = document.getElementById("reset-filters");
         const countEl = document.getElementById("places-count");
+        const paginationEl = document.getElementById("places-pagination");
+        const rangeEl = document.getElementById("places-range");
         const cards = Array.from(document.querySelectorAll("#places-grid .place-card"));
 
         const catalog = {
@@ -210,7 +279,6 @@
 
         const parseList = (val) => (val || "").split(",").map(s => s.trim()).filter(Boolean);
 
-        // Capture original display labels + lowercase values from the initial options
         const captureOptions = (selectEl, map) => {
             Array.from(selectEl.options).forEach(opt => {
                 if (opt.value) map.set(opt.value, opt.textContent.trim());
@@ -253,12 +321,46 @@
             selectEl.value = sorted.includes(currentValue) ? currentValue : "";
         };
 
-        const syncFilters = () => {
+        const renderPagination = (totalPages) => {
+            paginationEl.innerHTML = "";
+            if (totalPages <= 1) return;
+
+            const prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "places-page-btn";
+            prevBtn.textContent = "Previous";
+            prevBtn.disabled = currentPage <= 1;
+            prevBtn.addEventListener("click", () => {
+                currentPage = Math.max(1, currentPage - 1);
+                syncFilters(false);
+                gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+
+            const info = document.createElement("span");
+            info.className = "places-page-info";
+            info.textContent = `Page ${currentPage} of ${totalPages}`;
+
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "places-page-btn";
+            nextBtn.textContent = "Next";
+            nextBtn.disabled = currentPage >= totalPages;
+            nextBtn.addEventListener("click", () => {
+                currentPage = Math.min(totalPages, currentPage + 1);
+                syncFilters(false);
+                gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+
+            paginationEl.append(prevBtn, info, nextBtn);
+        };
+
+        const syncFilters = (resetPage = true) => {
+            if (resetPage) currentPage = 1;
+
             let r = regionEl.value;
             let t = typeEl.value;
             let c = cuisineEl.value;
 
-            // Compute available options for each facet using the other two active filters
             const availRegions = new Set();
             const availTypes = new Set();
             const availCuisines = new Set();
@@ -273,30 +375,45 @@
             rebuildSelect(typeEl, catalog.types, availTypes, t, "All Types");
             rebuildSelect(cuisineEl, catalog.cuisines, availCuisines, c, "All Cuisines");
 
-            // Re-read in case an incompatible value was cleared
             r = regionEl.value;
             t = typeEl.value;
             c = cuisineEl.value;
 
-            let visible = 0;
+            const matchingItems = cardData.filter(item => matchesFilters(item, r, t, c));
+            const totalMatches = matchingItems.length;
+            const totalPages = Math.max(1, Math.ceil(totalMatches / PAGE_SIZE));
+            if (currentPage > totalPages) currentPage = 1;
+
+            const start = (currentPage - 1) * PAGE_SIZE;
+            const pageSet = new Set(matchingItems.slice(start, start + PAGE_SIZE));
+
             cardData.forEach(item => {
-                const show = matchesFilters(item, r, t, c);
-                item.card.style.display = show ? "" : "none";
-                if (show) visible++;
+                item.card.style.display = pageSet.has(item) ? "" : "none";
             });
 
-            countEl.textContent = `${visible} ${visible === 1 ? "place" : "places"}`;
+            const showStart = totalMatches === 0 ? 0 : start + 1;
+            const showEnd = Math.min(start + PAGE_SIZE, totalMatches);
+            if (rangeEl) {
+                rangeEl.textContent = totalMatches === 0
+                    ? "Results 0 of 0"
+                    : `Results ${showStart}–${showEnd} of ${totalMatches}`;
+            }
+
+            countEl.textContent = `${totalMatches} ${totalMatches === 1 ? "place" : "places"}`;
+            renderPagination(totalPages);
         };
 
-        [regionEl, typeEl, cuisineEl].forEach(el => el.addEventListener("change", syncFilters));
+        [regionEl, typeEl, cuisineEl].forEach(el =>
+            el.addEventListener("change", () => syncFilters(true))
+        );
         resetBtn.addEventListener("click", () => {
             regionEl.value = "";
             typeEl.value = "";
             cuisineEl.value = "";
-            syncFilters();
+            syncFilters(true);
         });
 
-        syncFilters();
+        syncFilters(true);
     })();
 </script>
 {{ end }}
