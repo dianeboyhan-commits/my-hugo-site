@@ -1,9 +1,32 @@
 baseURL = 'https://dianeboyhan-commits.github.io/my-hugo-site/'
 locale = 'en-US'
-title = 'Central Florida Food & Drink Log'
+title = 'Central Florida Food & Drink Directory'
 theme = 'hugo-theme-stack'
 
 [taxonomies]
   region = 'regions'
   type = 'types'
   cuisine = 'cuisines'
+
+[menu]
+  [[menu.main]]
+    identifier = 'home'
+    name = 'Home'
+    url = '/'
+    weight = 10
+
+  [[menu.main]]
+    identifier = 'places'
+    name = 'Places'
+    url = '/places/'
+    weight = 20
+
+  [[menu.main]]
+    identifier = 'about'
+    name = 'About'
+    url = '/about/'
+    weight = 30
+
+[params.comments]
+enabled = false
+provider = ""
