@@ -1,3 +1,9 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+baseURL = 'https://dianeboyhan-commits.github.io/my-hugo-site/'
+locale = 'en-US'
+title = 'Central Florida Food & Drink Log'
+theme = 'hugo-theme-stack'
+
+[taxonomies]
+  region = 'regions'
+  type = 'types'
+  cuisine = 'cuisines'
