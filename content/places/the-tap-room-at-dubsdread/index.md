@@ -17,8 +17,11 @@ Casual American dining, drinks, and patio seating beside Dubsdread.
 
 ## Info
 
-* **Address:** 549 W Par St, Orlando, FL 32804
-* **Phone:** 
-* **Website:** 
-* **Hours:** Mon–Sat 11:00 AM–10:00 PM; Sun 10:00 AM–2:00 PM, 4:00 PM–9:00 PM
-* **Happy Hour / Specials:** 
+* **Address:** 549 Par St, Orlando, FL 32804
+* **Phone:** (407) 650-0100
+* **Website:** https://taproomatdubsdread.com/
+* **Hours:** Mon–Sat 11:00 AM–10:00 PM; Sun Brunch 10:00 AM–2:00 PM, Dinner 4:00 PM–9:00 PM
+* **Happy Hour / Specials:** Happy Hour daily 11:00 AM–6:00 PM
+
+
+

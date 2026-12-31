@@ -11,6 +11,7 @@ types:
   - "Cocktail Lounge"
 cuisines:
   - "Craft Cocktails"
+  - "Pizza"
 ---
 
 Laid-back cocktail lounge, scratch kitchen, and local makers shop perched upstairs at East End Market.

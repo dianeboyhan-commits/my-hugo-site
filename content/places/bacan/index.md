@@ -18,7 +18,12 @@ Dinner and cocktails in Lake Nona's Medical City/Wave Hotel area.
 ## Info
 
 * **Address:** 6100 Wave Hotel Dr, Orlando, FL 32827
-* **Phone:** 
-* **Website:** 
-* **Hours:** Mon–Sun 5:30 PM–9:30 PM
+* **Phone:** (407) 675-2000
+* **Website:** https://www.bacanlakenona.com/
+* **Hours:** Sun–Thu 5:30 PM–9:30 PM; Fri–Sat 5:30 PM–10:00 PM
 * **Happy Hour / Specials:** 
+
+
+
+
+

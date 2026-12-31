@@ -1,0 +1,118 @@
+{{ define "main" }}
+  {{ $avatar := "images/diane-avatar.jpg" | relURL }}
+
+  <style>
+    .about-profile {
+      background: var(--card-background);
+      border-radius: var(--card-border-radius);
+      border-top: 3px solid var(--accent-color);
+      box-shadow: var(--shadow-l1);
+      padding: 36px 40px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .about-avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: var(--shadow-l2);
+      border: 4px solid var(--card-background);
+      display: block;
+    }
+    .about-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      margin-bottom: 6px;
+    }
+    .about-profile h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+    .about-subtitle {
+      margin: 0 0 18px;
+      font-size: 16px;
+      opacity: 0.78;
+    }
+    .about-profile .article-content,
+    .about-profile .article-content p {
+      max-width: none !important;
+      margin: 0 0 14px !important;
+      padding-left: 0 !important;
+      border-left: 0 !important;
+      font-size: 16px !important;
+      line-height: 1.65 !important;
+    }
+    .about-profile .article-content p:last-child {
+      margin-bottom: 0 !important;
+    }
+    .about-cta {
+      background: var(--card-background);
+      border-radius: var(--card-border-radius);
+      box-shadow: var(--shadow-l1);
+      padding: 22px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .about-cta p {
+      margin: 0;
+      font-size: 16px;
+    }
+    .about-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--accent-color);
+      color: var(--accent-color-text);
+    }
+    @media (max-width: 768px) {
+      .about-profile {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 28px 22px;
+        gap: 20px;
+      }
+      .about-avatar {
+        width: 160px;
+        height: 160px;
+      }
+      .about-cta {
+        padding: 20px 22px;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+
+  <section class="about-profile">
+    <img class="about-avatar" src="{{ $avatar }}" alt="Cartoon portrait of Diane">
+    <div>
+      <div class="about-eyebrow">About Me</div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="about-subtitle">{{ . }}</p>{{ end }}
+      <div class="article-content">
+        {{ .Content }}
+      </div>
+    </div>
+  </section>
+
+  <section class="about-cta">
+    <p>Ready to see my favorite spots around town?</p>
+    <a class="about-btn" href="{{ "places/" | relLangURL }}">Browse Places →</a>
+  </section>
+{{ end }}
+{{ define "right-sidebar" }}{{ end }}

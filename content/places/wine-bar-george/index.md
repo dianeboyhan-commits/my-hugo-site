@@ -17,8 +17,13 @@ Estate-style wine bar in Disney Springs with flights, boards, and shareable plat
 
 ## Info
 
-* **Address:** 1610 E Buena Vista Dr, Lake Buena Vista, FL 32830
-* **Phone:** 
-* **Website:** 
-* **Hours:** Mon–Thu 11:30 AM–11:00 PM; Fri 11:30 AM–11:30 PM; Sat 10:30 AM–11:30 PM; Sun 10:30 AM–11:00 PM
+* **Address:** 1610 E Buena Vista Dr, Disney Springs, Lake Buena Vista, FL 32830
+* **Phone:** (407) 490-1800
+* **Website:** https://winebargeorge.com/
+* **Hours:** Mon–Thu 12:00 PM–11:00 PM; Fri 12:00 PM–11:30 PM; Sat 10:30 AM–11:30 PM; Sun 10:30 AM–11:00 PM
 * **Happy Hour / Specials:** 
+
+
+
+
+

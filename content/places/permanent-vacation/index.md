@@ -17,8 +17,12 @@ Cocktail lounge in Maitland for drinks and evening hangouts.
 
 ## Info
 
-* **Address:** 
-* **Phone:** 
-* **Website:** 
-* **Hours:** 
+* **Address:** 106 Lake Ave, Maitland, FL 32751
+* **Website:** https://www.permanentvacationfl.com/
+* **Hours:** Tue–Wed 5:00 PM–11:00 PM; Thu–Sat 5:00 PM–1:00 AM (Closed Sun–Mon)
 * **Happy Hour / Specials:** 
+
+
+
+
+

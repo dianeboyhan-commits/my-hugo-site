@@ -21,4 +21,6 @@ Historic house-style spot near Lake Lucerne offering global small plates, desser
 * **Phone:** (407) 745-1135
 * **Website:** https://www.thewellbornorlando.com/
 * **Hours:** Tue–Thu 5:00 PM–12:00 AM; Fri 5:00 PM–1:00 AM; Sat 11:00 AM–1:00 AM; Sun 11:00 AM–5:00 PM (Closed Mon)
-* **Happy Hour / Specials:** 
+* **Happy Hour / Specials:** Tue–Fri 5:00 PM–7:00 PM (50% off cocktails & wine); Wed half-off wine by the glass open–close
+
+

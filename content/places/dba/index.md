@@ -18,7 +18,13 @@ Walk-in-friendly Mills 50 neighborhood bar and sister spot to The Strand.
 ## Info
 
 * **Address:** 809 N Mills Ave, Orlando, FL 32803
-* **Phone:** 
+* **Phone:** (407) 920-7744
 * **Website:** https://www.strandorlando.com/d-b-a
 * **Hours:** Tue–Thu 5:00 PM–10:00 PM; Fri–Sat 5:00 PM–11:00 PM (Closed Sun–Mon)
-* **Happy Hour / Specials:** Previously reported Tue–Sat 5:00 PM–7:00 PM
+* **Happy Hour / Specials:** Wednesday Girl Dinner ( Caesar salad, fries & choice of drink); Happy Hour Tue–Sat 5:00 PM–7:00 PM ( classics,  off glasses,  off bottles); Tue  cocktail; Thu .50 oysters till 8:00 PM
+
+
+
+
+
+

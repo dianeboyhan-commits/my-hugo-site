@@ -30,3 +30,4 @@ theme = 'hugo-theme-stack'
 [params.comments]
 enabled = false
 provider = ""
+

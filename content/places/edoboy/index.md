@@ -17,8 +17,12 @@ Neighborhood sushi and Japanese dining in Mills 50.
 
 ## Info
 
-* **Address:** 
-* **Phone:** 
-* **Website:** 
-* **Hours:** 
+* **Address:** 728 N Thornton Ave, Orlando, FL 32803
+* **Website:** https://www.edoboysushi.com/
+* **Hours:** Thu–Mon 4:00 PM–9:00 PM (Closed Tue–Wed; Resy time slots)
 * **Happy Hour / Specials:** 
+
+
+
+
+

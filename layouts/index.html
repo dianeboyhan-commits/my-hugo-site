@@ -1,0 +1,157 @@
+{{ define "main" }}
+  {{ $places := where .Site.RegularPages "Section" "places" }}
+  {{ $count := len $places }}
+  {{ $heroImg := "images/hero.jpg" | relURL }}
+
+  <style>
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--card-border-radius);
+      box-shadow: var(--shadow-l1);
+      padding: 44px 40px;
+      margin-bottom: 20px;
+      color: #ffffff;
+      background:
+        linear-gradient(115deg, rgba(16, 20, 28, 0.86) 0%, rgba(16, 20, 28, 0.62) 58%, rgba(16, 20, 28, 0.35) 100%),
+        url("{{ $heroImg }}") center / cover no-repeat;
+    }
+    .home-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 8px;
+    }
+    .home-hero h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+    .home-hero .article-content,
+    .home-hero .article-content p {
+      max-width: 62ch !important;
+      margin: 0 0 18px !important;
+      padding-left: 0 !important;
+      border-left: 0 !important;
+      font-size: 17px !important;
+      line-height: 1.6 !important;
+      color: rgba(255, 255, 255, 0.94) !important;
+    }
+    .home-hero .article-content p:last-child {
+      margin-bottom: 0 !important;
+    }
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .home-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(4px);
+    }
+    .home-btn--primary {
+      background: var(--accent-color);
+      color: var(--accent-color-text);
+      border-color: var(--accent-color);
+    }
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .home-card {
+      background: var(--card-background);
+      border-radius: var(--card-border-radius);
+      border-top: 3px solid var(--accent-color);
+      box-shadow: var(--shadow-l1);
+      padding: 22px 22px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .home-card h2 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.25;
+    }
+    .home-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      opacity: 0.9;
+    }
+    .home-cta {
+      background: var(--card-background);
+      border-radius: var(--card-border-radius);
+      box-shadow: var(--shadow-l1);
+      padding: 22px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .home-cta p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    @media (max-width: 900px) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
+      .home-hero,
+      .home-cta {
+        padding: 24px 20px;
+      }
+      .home-hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+
+  <section class="home-hero">
+    <div class="home-eyebrow">Central Florida Guide</div>
+    <h1>{{ .Title }}</h1>
+    <div class="article-content">
+      {{ .Content }}
+    </div>
+    <div class="home-actions">
+      <a class="home-btn" href="{{ "about/" | relLangURL }}">About this guide</a>
+    </div>
+  </section>
+
+  <section class="home-grid">
+    <div class="home-card">
+      <h2>{{ $count }} Curated Spots</h2>
+      <p>From Mills 50 and Winter Park to Downtown Orlando, Lake Nona, Sanford, and Disney Springs.</p>
+    </div>
+    <div class="home-card">
+      <h2>Hours &amp; Happy Hours</h2>
+      <p>Standard business hours alongside standing happy hour windows and weekly specials like Wednesday Girl Dinner.</p>
+    </div>
+    <div class="home-card">
+      <h2>Quick Essentials</h2>
+      <p>Addresses, official websites, and direct phone numbers when published—all in one clean layout.</p>
+    </div>
+  </section>
+
+  <section class="home-cta">
+    <p><strong>Planning tonight’s dinner or drinks?</strong> Browse the full directory with photos and venue details.</p>
+    <a class="home-btn home-btn--primary" href="{{ "places/" | relLangURL }}">Browse Places →</a>
+  </section>
+{{ end }}
+{{ define "right-sidebar" }}{{ end }}

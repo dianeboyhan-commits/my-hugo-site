@@ -18,7 +18,12 @@ Evening cocktail and lounge stop in downtown Sanford.
 ## Info
 
 * **Address:** 102 E 1st St, Sanford, FL 32771
-* **Phone:** 
-* **Website:** 
-* **Hours:** Wed–Thu, Sun 5:00 PM–11:00 PM; Fri–Sat 5:00 PM–1:30 AM (Closed Mon–Tue)
+* **Phone:** (321) 358-4254
+* **Website:** https://capitalroom.bar/
+* **Hours:** Thu & Sun 5:00 PM–10:00 PM; Fri–Sat 5:00 PM–2:00 AM (Closed Mon–Wed)
 * **Happy Hour / Specials:** 
+
+
+
+
+
