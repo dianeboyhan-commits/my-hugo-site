@@ -1,4 +1,4 @@
-baseURL = 'https://dianeboyhan-commits.github.io/my-hugo-site/'
+baseURL = 'https://cfl-food-guide.github.io/'
 locale = 'en-US'
 title = 'Central Florida Food & Drink Directory'
 theme = 'hugo-theme-stack'
