@@ -35,9 +35,15 @@ jobs:
 
       - name: Build with Hugo
         env:
-          HUGO_CACHEDIR: ${{ runner.cache }}/hugo_cache
+          HUGO_CACHEDIR: ${{ github.workspace }}/.hugo_cache
           HUGO_ENVIRONMENT: production
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          if [ -n "$PAGES_BASE_URL" ]; then
+            hugo --gc --minify --baseURL "${PAGES_BASE_URL%/}/"
+          else
+            hugo --gc --minify
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
